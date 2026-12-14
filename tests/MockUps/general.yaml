@@ -1,9 +1,0 @@
-env: dev
-
-storage:
-  migration-directory: tests/Migrations
-  entity-directory: tests/MockUps
-
-php-formatter:
-  validator:
-    path-to-php: $env(PATH_TO_PHP)
