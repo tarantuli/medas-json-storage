@@ -28,9 +28,7 @@ readonly class Executor implements ActionExecutor
             CreateStore\CreateStore::class => $this->createStoreExecutor->execute($action),
             DeleteRecord\DeleteRecord::class => $this->deleteRecordExecutor->execute($action),
             GetRecord\GetRecord::class => $this->getRecordExecutor->execute($action),
-
-            InsertRecord\InsertRecord::class
-                => $this->insertRecordExecutor->execute($action, $actionSet?->lastInsertId),
+            InsertRecord\InsertRecord::class => $this->insertRecordExecutor->execute($action),
 
             UpdateCollection\UpdateCollection::class
                 => $this->updateCollectionExecutor->execute($action),

@@ -20,7 +20,12 @@ readonly class UpdateCollectionBuilder implements CollectionUpdateBuilder
         ManagedCollection $values
     ): ActionSet
     {
+        // Taken now: the entity persister resets the collection's change tracking right after
+        // queueing this update, so by the time it executes the changes would be gone
+        $additions = iterator_to_array($values->getAdditions(), false);
+        $deletions = iterator_to_array($values->getDeletions(), false);
+
         /** @var StorageFile $store */
-        return ActionSet::fromAction(new UpdateCollection($store, $entity, $name, $type, $values));
+        return ActionSet::fromAction(new UpdateCollection($store, $entity, $name, $type, $additions, $deletions));
     }
 }

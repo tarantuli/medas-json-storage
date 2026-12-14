@@ -17,7 +17,7 @@ readonly class InsertRecordExecutor
     {
     }
 
-    public function execute(InsertRecord $action, mixed $lastInsertId): void
+    public function execute(InsertRecord $action): void
     {
         $content = $this->dataManager->get($action->file);
 
@@ -25,8 +25,10 @@ readonly class InsertRecordExecutor
             $key = $content->dataCount() + 1;
         }
         else {
+            // A dependent (child-store) row shares the id its entity got from the id-store
+            // row, which ran before it; the placeholder reads that id from the entity
             if ($action->data[$content->keyName] instanceof LastInsertIdPlaceholder) {
-                $key = $lastInsertId;
+                $key = $action->data[$content->keyName]->value();
                 $action->data[$content->keyName] = $key;
             }
             else {

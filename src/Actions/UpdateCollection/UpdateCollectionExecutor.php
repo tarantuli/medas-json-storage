@@ -24,11 +24,11 @@ readonly class UpdateCollectionExecutor
         $key = $this->fetchKey($action, $content);
         $data = $content->getDatum($key);
 
-        foreach ($action->values->getAdditions() as $addition) {
+        foreach ($action->additions as $addition) {
             $data[$action->name][] = $this->idValue->fromEntity($addition);
         }
 
-        foreach ($action->values->getDeletions() as $deletion) {
+        foreach ($action->deletions as $deletion) {
             unset($data[$action->name][array_search($this->idValue->fromEntity($deletion), $data[$action->name])]);
         }
 

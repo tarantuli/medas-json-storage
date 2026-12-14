@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Medas\JsonStorage\Actions\UpdateCollection;
 
-use Medas\Core\{Interfaces\ManagedCollection, Types\Collection};
+use Medas\Core\Types\Collection;
 use Medas\JsonStorage\StorageFile;
 use Medas\StorageManager\{Interfaces\RecordSet, UnitOfWork\BaseAction, UnitOfWork\Priority};
 
@@ -13,12 +13,13 @@ class UpdateCollection extends BaseAction
     public RecordSet $recordSet;
 
     public function __construct(
-        public StorageFile       $file,
-        public object            $entity,
-        public string            $name,
-        public Collection        $type,
-        public ManagedCollection $values,
-        Priority                 $priority = Priority::UpdateRecord,
+        public StorageFile $file,
+        public object      $entity,
+        public string      $name,
+        public Collection  $type,
+        public array       $additions,
+        public array       $deletions,
+        Priority           $priority = Priority::UpdateRecord,
     )
     {
         parent::__construct($this->file->storage(), $priority);
@@ -31,7 +32,8 @@ class UpdateCollection extends BaseAction
             'entity' => $this->entity,
             'name' => $this->name,
             'type' => $this->type,
-            'values' => $this->values,
+            'additions' => $this->additions,
+            'deletions' => $this->deletions,
             'priority' => $this->priority,
         ];
     }
