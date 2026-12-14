@@ -15,6 +15,8 @@ use Medas\StorageManager\{
 /** @extends GenericCollection<Record> */
 class RecordSet extends GenericCollection implements RecordSetInterface
 {
+    private int $fetchPosition = 0;
+
     public function __construct(
         array                        $data = [],
         private readonly array       $fieldNames = [],
@@ -38,9 +40,10 @@ class RecordSet extends GenericCollection implements RecordSetInterface
         return $this->data;
     }
 
+    // Advances like a database cursor, so a `while ($record = $set->fetchRecord())` loop ends
     public function fetchRecord(): RecordInterface|null
     {
-        return $this->data[0] ?? null;
+        return $this->data[$this->fetchPosition++] ?? null;
     }
 
     public function hasRecords(): bool
