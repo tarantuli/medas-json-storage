@@ -11,12 +11,14 @@ use Medas\StorageManager\Interfaces\{
     Fetchers\CollectionRecordFetcher as CollectionRecordFetcherInterface,
     Store
 };
+use Medas\StorageManager\Shared\ValueSerializer;
 
 #[Service]
 readonly class CollectionRecordFetcher implements CollectionRecordFetcherInterface
 {
     public function __construct(
-        private DataManager $dataManager,
+        private DataManager     $dataManager,
+        private ValueSerializer $serializer,
     )
     {
     }
@@ -37,6 +39,7 @@ readonly class CollectionRecordFetcher implements CollectionRecordFetcherInterfa
     {
         $entityReflector = new \ReflectionClass($entity);
 
-        return $entityReflector->getProperty($fileData->keyName)->getValue($entity);
+        // Records are keyed by the serialized id (a uuid as its bytes)
+        return $this->serializer->serialize($entityReflector->getProperty($fileData->keyName)->getValue($entity));
     }
 }

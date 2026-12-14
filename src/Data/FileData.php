@@ -49,13 +49,6 @@ class FileData
 
     public function getDatum(mixed $key): array|null
     {
-        // A record without a key cannot be stored, so it cannot be found either
-        if ($key === null) {
-            return null;
-        }
-
-        $key = $this->arrayKey($key);
-
         if (!isset($this->data[$key])) {
             return null;
         }
@@ -69,22 +62,15 @@ class FileData
 
     public function setDatum(mixed $key, array $data): void
     {
-        $this->data[$this->arrayKey($key)] = $data;
+        $this->data[$key] = $data;
         $this->hasUnflushedChanges = true;
     }
 
     public function unsetDatum(mixed $key): void
     {
-        unset($this->data[$this->arrayKey($key)]);
+        unset($this->data[$key]);
 
         $this->hasUnflushedChanges = true;
-    }
-
-    // Ids can be objects, such as a uuid, which cannot index an array; the json file stores
-    // its keys as strings anyway
-    private function arrayKey(mixed $key): int|string
-    {
-        return $key instanceof \Stringable ? (string) $key : $key;
     }
 
     public function hasUnflushedChanges(): bool

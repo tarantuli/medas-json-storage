@@ -7,13 +7,15 @@ namespace Medas\JsonStorage\Actions\UpdateCollection;
 use Medas\Core\Attributes\Service;
 use Medas\EntityManager\Entities\IdValue;
 use Medas\JsonStorage\Data\{DataManager, FileData};
+use Medas\StorageManager\Shared\ValueSerializer;
 
 #[Service]
 readonly class UpdateCollectionExecutor
 {
     public function __construct(
-        private DataManager $dataManager,
-        private IdValue     $idValue,
+        private DataManager     $dataManager,
+        private IdValue         $idValue,
+        private ValueSerializer $serializer,
     )
     {
     }
@@ -41,6 +43,7 @@ readonly class UpdateCollectionExecutor
     {
         $entityReflector = new \ReflectionClass($action->entity);
 
-        return $entityReflector->getProperty($content->keyName)->getValue($action->entity);
+        // Records are keyed by the serialized id (a uuid as its bytes)
+        return $this->serializer->serialize($entityReflector->getProperty($content->keyName)->getValue($action->entity));
     }
 }
